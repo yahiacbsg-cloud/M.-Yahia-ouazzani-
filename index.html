@@ -1,0 +1,648 @@
+```html
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YAHIA OUAZZANI TOUHAMI | Private Executive NFC Black Card</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts : Style Italien Moderne & Haute Couture (Bodoni Moda + Montserrat + Space Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,500&family=Montserrat:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- html2pdf.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Montserrat"', 'sans-serif'],
+                        couture: ['"Bodoni Moda"', 'serif'],
+                        avant: ['"Montserrat"', 'sans-serif'],
+                        mono: ['"Space Mono"', 'monospace'],
+                    },
+                    colors: {
+                        champagne: {
+                            100: '#FDFBF7',
+                            200: '#F7E7CE',
+                            300: '#EBD197',
+                            400: '#D4AF37',
+                            500: '#B88A44',
+                            700: '#6E4F1D',
+                        },
+                        onyx: '#040405',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --mouse-x: 50%;
+            --mouse-y: 25%;
+        }
+
+        body {
+            background-color: #020203;
+            background-image:
+                radial-gradient(circle at 50% -10%, rgba(235, 209, 151, 0.14) 0%, transparent 55%),
+                radial-gradient(circle at 15% 85%, rgba(212, 175, 55, 0.06) 0%, transparent 45%),
+                linear-gradient(180deg, #050507 0%, #010102 100%);
+            color: #F5F5F7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Châssis Black Card Titan & Or Rose/Champagne */
+        .black-card-chassis {
+            width: 100%;
+            max-width: 425px;
+            min-height: 940px;
+            background: linear-gradient(155deg, #0E0E12 0%, #050507 48%, #0B0A0E 100%);
+            box-shadow:
+                0 50px 100px -20px rgba(0, 0, 0, 1),
+                0 0 0 1px rgba(235, 209, 151, 0.35),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+                0 0 80px rgba(212, 175, 55, 0.08);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Reflet holographique interactif suivant le doigt ou l'inclinaison */
+        .holo-sheen {
+            background: radial-gradient(
+                520px circle at var(--mouse-x) var(--mouse-y),
+                rgba(235, 209, 151, 0.14),
+                rgba(255, 255, 255, 0.03) 40%,
+                transparent 75%
+            );
+            pointer-events: none;
+        }
+
+        /* Micro-gravure guillochée de haute horlogerie */
+        .guilloche-texture {
+            background-image:
+                repeating-radial-gradient(circle at 50% 190px, transparent 0, transparent 18px, rgba(235, 209, 151, 0.035) 19px, transparent 20px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px, 28px 28px;
+        }
+
+        /* Typographie Or Liquide Sculptée */
+        .liquid-gold-text {
+            background: linear-gradient(
+                120deg,
+                #FFFDF9 0%,
+                #F3DFB1 25%,
+                #D4AF37 50%,
+                #F7E7CE 75%,
+                #9C732B 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldFlow 6s linear infinite;
+        }
+
+        @keyframes goldFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Lingot métallique pour CTA VIP */
+        .bullion-gold {
+            background: linear-gradient(135deg, #F5E1B5 0%, #D4AF37 50%, #9E7428 100%);
+            box-shadow:
+                0 14px 30px -6px rgba(212, 175, 55, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+
+        /* Panneau obsidienne fumée */
+        .obsidian-plate {
+            background: linear-gradient(160deg, rgba(22, 22, 28, 0.72) 0%, rgba(10, 10, 13, 0.88) 100%);
+            backdrop-filter: blur(22px);
+            border: 1px solid rgba(235, 209, 151, 0.16);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        /* Puce NFC / EMV Gravée façon Black Card */
+        .emv-chip {
+            background: linear-gradient(135deg, #F6E2B3 0%, #C59B3E 50%, #8E681E 100%);
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Halo orbital tournant lentement autour du portrait */
+        .orbital-ring {
+            animation: spinSlow 24s linear infinite;
+        }
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Reflet balayant le bouton WhatsApp */
+        .vip-glint {
+            position: relative;
+            overflow: hidden;
+        }
+        .vip-glint::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 30%;
+            height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: rotate(28deg);
+            animation: luxurySweep 4.2s infinite;
+        }
+        @keyframes luxurySweep {
+            0% { left: -75%; }
+            25% { left: 145%; }
+            100% { left: 145%; }
+        }
+
+        .panel-animate {
+            animation: revealLuxury 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes revealLuxury {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media print {
+            body {
+                background: #050507 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .black-card-chassis {
+                box-shadow: none !important;
+                max-width: 100% !important;
+                width: 108mm !important;
+                min-height: 230mm !important;
+                border-radius: 0 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center py-5 px-4 sm:py-8">
+
+    <!-- Console Privée Supérieure (Masquée lors de l'export PDF) -->
+    <div class="no-print w-full max-w-[425px] mb-4 flex items-center justify-between gap-2 bg-zinc-950/90 backdrop-blur-xl border border-champagne-400/30 px-4 py-3 rounded-2xl shadow-2xl">
+        <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-champagne-300 animate-ping"></span>
+            <span class="font-mono text-[10px] tracking-[0.22em] uppercase text-champagne-200">EDITION PRIVÉE • NTAG</span>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="copyNfcUrl()" class="bg-white/5 hover:bg-white/10 text-champagne-200 border border-champagne-400/30 font-mono text-[11px] px-3 py-1.5 rounded-xl transition flex items-center gap-1.5" title="Copier le lien pour programmation NFC">
+                <i class="fa-solid fa-nfc-symbol"></i>
+                <span>URL NFC</span>
+            </button>
+            <button onclick="downloadPDF()" id="pdfBtn" class="bullion-gold text-black font-avant font-extrabold text-[11px] tracking-wider uppercase px-3.5 py-1.5 rounded-xl transition flex items-center gap-1.5">
+                <i class="fa-solid fa-gem"></i>
+                <span>PDF VIP</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         BLACK CARD EXÉCUTIVE FUTURISTE — YAHIA OUAZZANI TOUHAMI
+         ===================================================================== -->
+    <main id="flyer-card" class="black-card-chassis guilloche-texture rounded-[38px] flex flex-col justify-between">
+
+        <!-- Calque de reflet holographique dynamique -->
+        <div class="holo-sheen absolute inset-0 z-10"></div>
+
+        <!-- Lignes géométriques futuristes de précision -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-45" viewBox="0 0 425 940" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="luxuryStroke" x1="0" y1="0" x2="425" y2="940" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F7E7CE" stop-opacity="0.5"/>
+                    <stop offset="50%" stop-color="#D4AF37" stop-opacity="0.12"/>
+                    <stop offset="100%" stop-color="#F7E7CE" stop-opacity="0.45"/>
+                </linearGradient>
+            </defs>
+            <!-- Cadre intérieur biseauté haute joaillerie -->
+            <path d="M24 14 H401 L411 24 V916 L401 926 H24 L14 916 V24 Z" stroke="url(#luxuryStroke)" stroke-width="0.7"/>
+            <!-- Arcs futuristes -->
+            <circle cx="212.5" cy="195" r="142" stroke="url(#luxuryStroke)" stroke-width="0.6"/>
+            <line x1="14" y1="365" x2="411" y2="365" stroke="url(#luxuryStroke)" stroke-width="0.5" stroke-dasharray="2 6"/>
+        </svg>
+
+        <!-- En-tête : Puce EMV/NFC Gravée -->
+        <header class="relative z-20 pt-7 px-7 flex items-center justify-between">
+            <!-- Puce Métallique Gravée façon Carte Bancaire Prestige -->
+            <div class="flex items-center">
+                <div class="emv-chip w-11 h-8 rounded-lg p-1.5 flex flex-col justify-between relative overflow-hidden">
+                    <div class="w-full h-[1px] bg-black/40"></div>
+                    <div class="w-full h-[1px] bg-black/40"></div>
+                    <div class="w-full h-[1px] bg-black/40"></div>
+                    <div class="absolute inset-y-0 left-1/3 w-[1px] bg-black/40"></div>
+                    <div class="absolute inset-y-0 right-1/3 w-[1px] bg-black/40"></div>
+                </div>
+            </div>
+
+            <!-- Indicateur Sans-Contact Gravé -->
+            <button onclick="triggerNfcPulse()" class="flex items-center gap-2 bg-white/[0.03] hover:bg-white/[0.07] border border-champagne-400/35 px-3.5 py-1.5 rounded-full transition" title="Pass NFC NTAG213/215">
+                <span class="font-mono text-[9px] tracking-[0.22em] text-champagne-200 uppercase">PASS NFC</span>
+                <i class="fa-solid fa-wifi rotate-90 text-champagne-300 text-xs"></i>
+            </button>
+        </header>
+
+        <!-- Section Centrale : Portrait Sculpté + Nom Uniforme -->
+        <section class="relative z-20 px-7 pt-5 pb-2 text-center flex flex-col items-center">
+
+            <!-- Médaillon Portrait avec Anneau Astrolabe Rotatif -->
+            <div class="relative mb-5 flex items-center justify-center">
+                <!-- Halo lumineux subtil -->
+                <div class="absolute w-40 h-40 rounded-full bg-champagne-400/15 blur-2xl"></div>
+
+                <!-- Anneau astrolabe gradué en rotation lente -->
+                <svg class="orbital-ring absolute w-44 h-44 pointer-events-none" viewBox="0 0 180 180" fill="none">
+                    <circle cx="90" cy="90" r="85" stroke="#EBD197" stroke-opacity="0.35" stroke-width="0.8" stroke-dasharray="3 7"/>
+                    <circle cx="90" cy="5" r="2.5" fill="#F7E7CE"/>
+                    <circle cx="90" cy="175" r="2.5" fill="#D4AF37"/>
+                </svg>
+
+                <!-- Portrait Officiel Fixe Intégré -->
+                <div class="relative w-36 h-36 rounded-full p-[3px] bg-gradient-to-b from-champagne-200 via-champagne-400 to-champagne-700 shadow-[0_20px_50px_rgba(0,0,0,0.9)] overflow-hidden bg-zinc-950">
+                    <img id="fixed-portrait"
+                         src="1000338267.webp"
+                         onerror="if(this.src.indexOf('1000319837.png')===-1){this.src='1000319837.png';}else{this.onerror=null;this.src='https://placehold.co/400x400/0A0A0C/EBD197?text=YAHIA';}"
+                         alt="Yahia Ouazzani Touhami"
+                         class="w-full h-full object-cover object-top rounded-full select-none contrast-[1.03]">
+                </div>
+            </div>
+
+            <!-- Typographie Signature Uniforme : Prénom et Nom écrits exactement de la même manière -->
+            <div class="mt-1">
+                <h1 class="font-couture text-[25px] sm:text-[27px] font-medium tracking-[0.14em] liquid-gold-text leading-snug uppercase">
+                    YAHIA OUAZZANI TOUHAMI
+                </h1>
+            </div>
+
+            <!-- Filet de séparation diamantaire -->
+            <div class="flex items-center justify-center gap-3 my-3.5 w-full">
+                <span class="h-[1px] w-16 bg-gradient-to-r from-transparent to-champagne-400/60"></span>
+                <span class="w-1.5 h-1.5 rotate-45 bg-champagne-300"></span>
+                <span class="h-[1px] w-16 bg-gradient-to-l from-transparent to-champagne-400/60"></span>
+            </div>
+
+            <!-- Blocs Statuts Exécutifs Haute Précision -->
+            <div class="w-full space-y-2.5 text-left">
+                <!-- Bloc 1 : PDG GROUPE ICP -->
+                <div class="obsidian-plate rounded-2xl px-4 py-3 flex items-center justify-between gap-3 relative overflow-hidden">
+                    <div class="absolute left-0 top-0 bottom-0 w-[3px] bullion-gold"></div>
+                    <div>
+                        <span class="block font-mono text-[9px] tracking-[0.26em] text-champagne-300 uppercase">
+                            EXECUTIVE LEADERSHIP
+                        </span>
+                        <span class="block font-sans text-[13px] font-semibold text-white tracking-[0.08em] uppercase mt-0.5">
+                            PDG — GROUPE ICP
+                        </span>
+                    </div>
+                    <span class="font-mono text-[9px] tracking-[0.18em] uppercase px-2.5 py-1 rounded-md bg-champagne-400/10 text-champagne-200 border border-champagne-400/30 shrink-0">
+                        CEO
+                    </span>
+                </div>
+
+                <!-- Bloc 2 : AXA Service Maroc -->
+                <div class="obsidian-plate rounded-2xl px-4 py-3 flex items-center justify-between gap-3 relative overflow-hidden">
+                    <div class="absolute left-0 top-0 bottom-0 w-[3px] bg-white/40"></div>
+                    <div>
+                        <span class="block font-mono text-[9px] tracking-[0.24em] text-zinc-400 uppercase">
+                            CORPORATE EXCELLENCE
+                        </span>
+                        <span class="block text-[12.5px] font-semibold text-zinc-100 tracking-[0.03em] leading-snug mt-0.5">
+                            Expert en Relation Client · <span class="text-champagne-200 font-bold">AXA Service Maroc</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sélecteur Minimaliste Futuriste : Domaines / Relation Client & Télécoms (+15 ans) -->
+        <section class="relative z-20 px-7 mt-3.5">
+            <div class="no-print grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-white/[0.03] border border-white/10 mb-3">
+                <button onclick="switchTab('expertises')" id="tab-btn-expertises" class="py-2 px-3 rounded-lg font-mono text-[10px] font-bold tracking-[0.18em] uppercase transition bg-champagne-400/15 text-champagne-200 border border-champagne-400/40">
+                    I · EXPERTISES
+                </button>
+                <button onclick="switchTab('relation-client')" id="tab-btn-relation-client" class="py-2 px-3 rounded-lg font-mono text-[10px] font-bold tracking-[0.18em] uppercase transition text-zinc-400 hover:text-white">
+                    II · RELATION CLIENT
+                </button>
+            </div>
+
+            <!-- Panneau I : Les 4 Domaines d'Excellence -->
+            <div id="tab-expertises" class="panel-animate grid grid-cols-2 gap-2.5">
+                <div class="obsidian-plate rounded-2xl p-3.5 hover:border-champagne-400/45 transition">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-mono text-[9px] tracking-[0.2em] text-champagne-400">01</span>
+                        <i class="fa-solid fa-graduation-cap text-champagne-300 text-xs"></i>
+                    </div>
+                    <h2 class="font-sans text-[12px] font-semibold text-white tracking-[0.03em] leading-snug">
+                        Psychologie d'Éducation
+                    </h2>
+                    <p class="text-[10px] text-zinc-400 tracking-wide leading-relaxed mt-1">
+                        Spécialiste & ingénierie pédagogique
+                    </p>
+                </div>
+
+                <div class="obsidian-plate rounded-2xl p-3.5 hover:border-champagne-400/45 transition">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-mono text-[9px] tracking-[0.2em] text-champagne-400">02</span>
+                        <i class="fa-solid fa-compass text-champagne-300 text-xs"></i>
+                    </div>
+                    <h2 class="font-sans text-[12px] font-semibold text-white tracking-[0.03em] leading-snug">
+                        Coach PNL Business
+                    </h2>
+                    <p class="text-[10px] text-champagne-200 tracking-wide leading-relaxed mt-1">
+                        Mindset · Growth · Leadership
+                    </p>
+                </div>
+
+                <div class="obsidian-plate rounded-2xl p-3.5 hover:border-champagne-400/45 transition">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-mono text-[9px] tracking-[0.2em] text-champagne-400">03</span>
+                        <i class="fa-solid fa-brain text-champagne-300 text-xs"></i>
+                    </div>
+                    <h2 class="font-sans text-[12px] font-semibold text-white tracking-[0.03em] leading-snug">
+                        Neurosciences
+                    </h2>
+                    <p class="text-[10px] text-zinc-400 tracking-wide leading-relaxed mt-1">
+                        Sciences cognitives & haute performance
+                    </p>
+                </div>
+
+                <div class="obsidian-plate rounded-2xl p-3.5 hover:border-champagne-400/45 transition">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-mono text-[9px] tracking-[0.2em] text-champagne-400">04</span>
+                        <i class="fa-solid fa-microphone-lines text-champagne-300 text-xs"></i>
+                    </div>
+                    <h2 class="font-sans text-[12px] font-semibold text-white tracking-[0.03em] leading-snug">
+                        Conférencier & Coach
+                    </h2>
+                    <p class="text-[10px] text-zinc-400 tracking-wide leading-relaxed mt-1">
+                        Coaching familial & keynotes
+                    </p>
+                </div>
+            </div>
+
+            <!-- Panneau II : Compétences Relation Client & Télécoms (+15 ans d'expérience) -->
+            <div id="tab-relation-client" class="panel-animate hidden obsidian-plate rounded-2xl p-4 border border-champagne-400/30 space-y-2.5 text-left">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[9.5px] tracking-[0.2em] text-champagne-300 uppercase">
+                        +15 ANS D'EXPÉRIENCE
+                    </span>
+                    <span class="font-mono text-[9px] tracking-[0.16em] uppercase px-2 py-0.5 rounded bg-champagne-400/15 text-champagne-200 border border-champagne-400/30">
+                        TÉLÉCOMS & CRM
+                    </span>
+                </div>
+                <p class="text-[11.5px] text-zinc-200 tracking-wide leading-relaxed">
+                    Plus de <span class="text-champagne-200 font-semibold">15 ans de carrière</span> dans l'univers des <span class="text-champagne-200 font-semibold">télécommunications</span> et de la <span class="text-champagne-200 font-semibold">relation client</span> : fidélisation VIP, résolution d'escalades complexes, qualité de service et management d'équipes orientées performance.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                    <span class="font-mono text-[9px] tracking-wider uppercase px-2.5 py-1 rounded bg-white/5 text-champagne-200 border border-champagne-400/20">Relation Client</span>
+                    <span class="font-mono text-[9px] tracking-wider uppercase px-2.5 py-1 rounded bg-white/5 text-champagne-200 border border-champagne-400/20">Télécommunications</span>
+                    <span class="font-mono text-[9px] tracking-wider uppercase px-2.5 py-1 rounded bg-white/5 text-champagne-200 border border-champagne-400/20">Fidélisation & Qualité</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Connexion Privée : WhatsApp Lingot Or, Appel & Instagram -->
+        <section class="relative z-20 px-7 mt-4 space-y-2.5">
+            <!-- Bouton Principal WhatsApp en Or Massif Brossé -->
+            <a href="https://wa.me/212663727350?text=Bonjour%20Yahia%20Ouazzani%20Touhami%2C%20je%20vous%20contacte%20via%20votre%20carte%20digitale%20NFC."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="vip-glint bullion-gold flex items-center justify-between w-full text-zinc-950 p-3.5 rounded-2xl transition transform active:scale-[0.98]">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-black/15 flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div class="text-left">
+                        <span class="block font-mono text-[9.5px] font-bold tracking-[0.22em] uppercase text-zinc-900">
+                            LIGNE PRIVÉE WHATSAPP
+                        </span>
+                        <span class="block font-sans text-[16px] font-bold tracking-[0.12em] mt-0.5">
+                            06 63 72 73 50
+                        </span>
+                    </div>
+                </div>
+                <div class="w-9 h-9 rounded-full bg-black/15 flex items-center justify-center text-xs shrink-0">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </div>
+            </a>
+
+            <!-- Grille 2 colonnes : Appel Direct & Instagram -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <a href="tel:+212663727350"
+                   class="obsidian-plate hover:border-champagne-400/50 flex items-center gap-3 p-3.5 rounded-2xl transition transform active:scale-[0.98]">
+                    <div class="w-9 h-9 rounded-xl bg-champagne-400/15 border border-champagne-400/30 text-champagne-300 flex items-center justify-center text-sm shrink-0">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div class="overflow-hidden text-left">
+                        <span class="block font-mono text-[9px] text-champagne-300 tracking-[0.2em] uppercase">
+                            APPEL
+                        </span>
+                        <span class="block font-mono text-[11px] font-bold text-white tracking-wider mt-0.5 truncate">
+                            0663-727350
+                        </span>
+                    </div>
+                </a>
+
+                <a href="https://www.instagram.com/yahia_ouazzani_touhami?hvrq=MWdobTBtbXR2cHEzag=="
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="obsidian-plate hover:border-champagne-400/50 flex items-center gap-3 p-3.5 rounded-2xl transition transform active:scale-[0.98]">
+                    <div class="w-9 h-9 rounded-xl bg-champagne-400/15 border border-champagne-400/30 text-champagne-300 flex items-center justify-center text-base shrink-0">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <div class="overflow-hidden text-left">
+                        <span class="block font-mono text-[9px] text-champagne-300 tracking-[0.2em] uppercase">
+                            INSTAGRAM
+                        </span>
+                        <span class="block text-[11px] font-semibold text-white tracking-wide mt-0.5 truncate">
+                            @yahia_ouazzani...
+                        </span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Pied de carte : QR Haute Précision & Ajout Répertoire -->
+        <footer class="relative z-20 px-7 pb-7 pt-4">
+            <div class="obsidian-plate rounded-2xl p-3.5 flex items-center justify-between gap-3 border-champagne-400/25">
+                <div class="flex items-center gap-3">
+                    <div class="bg-champagne-100 p-1.5 rounded-xl shrink-0 shadow-lg">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https%3A%2F%2Fwww.instagram.com%2Fyahia_ouazzani_touhami&color=040405&bgcolor=FDFBF7"
+                             onerror="this.onerror=null; this.src='https://placehold.co/80x80/FDFBF7/040405?text=QR';"
+                             alt="QR Code Yahia Ouazzani Touhami"
+                             class="w-11 h-11 block">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5 text-champagne-300 font-mono text-[10px] font-bold tracking-[0.2em]">
+                            <span>BLACK EDITION</span>
+                        </div>
+                        <p class="text-[10.5px] text-zinc-400 tracking-wide leading-snug mt-0.5">
+                            Ajoutez cette carte à votre répertoire privé.
+                        </p>
+                    </div>
+                </div>
+
+                <button onclick="downloadVCard()" class="no-print bg-white/[0.06] hover:bg-champagne-400/20 border border-champagne-400/45 text-champagne-200 px-3.5 py-2.5 rounded-xl font-mono text-[10px] font-bold tracking-wider uppercase flex flex-col items-center justify-center shrink-0 transition active:scale-95" title="Enregistrer dans les contacts">
+                    <i class="fa-solid fa-address-card text-xs mb-1 text-champagne-300"></i>
+                    <span>Sauvegarder</span>
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Notification Toast Haute Couture -->
+    <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 bg-zinc-950 border border-champagne-400/70 text-champagne-100 px-5 py-3 rounded-full shadow-2xl font-mono text-[11px] tracking-wider flex items-center gap-2.5 opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        <i class="fa-solid fa-diamond text-champagne-300 text-[10px]"></i>
+        <span id="toast-msg">Action effectuée</span>
+    </div>
+
+    <script>
+        const card = document.getElementById('flyer-card');
+
+        function updateCardLight(clientX, clientY) {
+            const rect = card.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        }
+
+        card.addEventListener('mousemove', (e) => {
+            updateCardLight(e.clientX, e.clientY);
+        });
+
+        card.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches[0]) {
+                updateCardLight(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = message;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 3200);
+        }
+
+        function triggerNfcPulse() {
+            showToast('PASS NFC NTAG213 ACTIVÉ');
+        }
+
+        function switchTab(tabName) {
+            const expertisesPanel = document.getElementById('tab-expertises');
+            const relationClientPanel = document.getElementById('tab-relation-client');
+            const btnExpertises = document.getElementById('tab-btn-expertises');
+            const btnRelationClient = document.getElementById('tab-btn-relation-client');
+
+            if (tabName === 'expertises') {
+                expertisesPanel.classList.remove('hidden');
+                relationClientPanel.classList.add('hidden');
+                btnExpertises.className = 'py-2 px-3 rounded-lg font-mono text-[10px] font-bold tracking-[0.18em] uppercase transition bg-champagne-400/15 text-champagne-200 border border-champagne-400/40';
+                btnRelationClient.className = 'py-2 px-3 rounded-lg font-mono text-[10px] font-bold tracking-[0.18em] uppercase transition text-zinc-400 hover:text-white';
+            } else {
+                expertisesPanel.classList.add('hidden');
+                relationClientPanel.classList.remove('hidden');
+                btnRelationClient.className = 'py-2 px-3 rounded-lg font-mono text-[10px] font-bold tracking-[0.18em] uppercase transition bg-champagne-400/15 text-champagne-200 border border-champagne-400/40';
+                btnExpertises.className = 'py-2 px-3 rounded-lg font-mono text-[10px] font-bold tracking-[0.18em] uppercase transition text-zinc-400 hover:text-white';
+            }
+        }
+
+        function copyNfcUrl() {
+            const tempInput = document.createElement('input');
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('URL COPIÉE POUR NFC TOOLS');
+        }
+
+        function downloadVCard() {
+            const vcard = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                'N:Ouazzani Touhami;Yahia;;;',
+                'FN:Yahia Ouazzani Touhami',
+                'ORG:GROUPE ICP | AXA Service Maroc',
+                'TITLE:PDG GROUPE ICP • Coach PNL Business, Mindset & Growth • Psychologie d\'Éducation • Neurosciences • Conférencier & Coach Familial • Expert Relation Client AXA Service Maroc (+15 ans Télécoms & Relation Client)',
+                'TEL;TYPE=CELL,VOICE,WHATSAPP:+212663727350',
+                'URL:https://www.instagram.com/yahia_ouazzani_touhami?hvrq=MWdobTBtbXR2cHEzag==',
+                'NOTE:+15 ans d\'expérience dans les télécommunications et la relation client | Spécialiste en psychologie d\'éducation | Coach PNL Business, Mindset & Growth | Neurosciences | Conférencier et Coach Familial | PDG GROUPE ICP | Expert en relation client chez AXA Service Maroc.',
+                'END:VCARD'
+            ].join('\n');
+
+            const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Yahia_Ouazzani_Touhami_BlackCard.vcf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('CONTACT VIP ENREGISTRÉ');
+        }
+
+        function downloadPDF() {
+            const element = document.getElementById('flyer-card');
+            const btn = document.getElementById('pdfBtn');
+            const originalHTML = btn.innerHTML;
+
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>PDF...</span>';
+            btn.disabled = true;
+
+            const opt = {
+                margin: 0,
+                filename: 'BlackCard_NFC_Yahia_Ouazzani_Touhami.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: {
+                    scale: 3,
+                    useCORS: true,
+                    backgroundColor: '#050507'
+                },
+                jsPDF: {
+                    unit: 'mm',
+                    format: [108, 230],
+                    orientation: 'portrait'
+                },
+                enableLinks: true
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+                showToast('CARTE PDF VIP GÉNÉRÉE');
+            }).catch(() => {
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+                window.print();
+            });
+        }
+    </script>
+</body>
+</html>
+```
